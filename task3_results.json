@@ -1,0 +1,257 @@
+[
+  {
+    "Case": 1,
+    "Input": [
+      "C",
+      "a",
+      "b",
+      "Z",
+      "c",
+      "Z"
+    ],
+    "Purpose": "Mixed input with duplicates; tests sorting + de-dup on both",
+    "Expected Lower": [
+      "a",
+      "b",
+      "c"
+    ],
+    "Expected Upper": [
+      "C",
+      "Z"
+    ],
+    "SUT RC": 0,
+    "SUT Lower": [
+      "a",
+      "b",
+      "c"
+    ],
+    "SUT Upper": [
+      "C",
+      "Z",
+      "Z"
+    ],
+    "SUT stderr": ""
+  },
+  {
+    "Case": 2,
+    "Input": [
+      "a",
+      "a",
+      "a",
+      "b",
+      "c"
+    ],
+    "Purpose": "Lowercase only, heavy duplicates; tests de-dup + sort",
+    "Expected Lower": [
+      "a",
+      "b",
+      "c"
+    ],
+    "Expected Upper": [],
+    "SUT RC": 0,
+    "SUT Lower": [
+      "a",
+      "a",
+      "a",
+      "b",
+      "c"
+    ],
+    "SUT Upper": [],
+    "SUT stderr": ""
+  },
+  {
+    "Case": 3,
+    "Input": [
+      "Z",
+      "Z",
+      "Y",
+      "Y",
+      "X"
+    ],
+    "Purpose": "Uppercase only with duplicates; tests de-dup + sort",
+    "Expected Lower": [],
+    "Expected Upper": [
+      "X",
+      "Y",
+      "Z"
+    ],
+    "SUT RC": 0,
+    "SUT Lower": [],
+    "SUT Upper": [
+      "X",
+      "Y",
+      "Y",
+      "Z",
+      "Z"
+    ],
+    "SUT stderr": ""
+  },
+  {
+    "Case": 4,
+    "Input": [
+      "A",
+      "b",
+      "C",
+      "d",
+      "E"
+    ],
+    "Purpose": "Balanced mix; tests splitting both lists and sort",
+    "Expected Lower": [
+      "b",
+      "d"
+    ],
+    "Expected Upper": [
+      "A",
+      "C",
+      "E"
+    ],
+    "SUT RC": 0,
+    "SUT Lower": [
+      "b",
+      "d"
+    ],
+    "SUT Upper": [
+      "A",
+      "C",
+      "E"
+    ],
+    "SUT stderr": ""
+  },
+  {
+    "Case": 5,
+    "Input": [
+      "a"
+    ],
+    "Purpose": "Minimum valid size; tests trivial lower output",
+    "Expected Lower": [
+      "a"
+    ],
+    "Expected Upper": [],
+    "SUT RC": 0,
+    "SUT Lower": [
+      "a"
+    ],
+    "SUT Upper": [],
+    "SUT stderr": ""
+  },
+  {
+    "Case": 6,
+    "Input": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h",
+      "i",
+      "j",
+      "k",
+      "l",
+      "m",
+      "n",
+      "o",
+      "p",
+      "q",
+      "r",
+      "s",
+      "t"
+    ],
+    "Purpose": "Boundary length 20 (all lower); tests size limit and sorting",
+    "Expected Lower": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h",
+      "i",
+      "j",
+      "k",
+      "l",
+      "m",
+      "n",
+      "o",
+      "p",
+      "q",
+      "r",
+      "s",
+      "t"
+    ],
+    "Expected Upper": [],
+    "SUT RC": 0,
+    "SUT Lower": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h",
+      "i",
+      "j",
+      "k",
+      "l",
+      "m",
+      "n",
+      "o",
+      "p",
+      "q",
+      "r",
+      "s",
+      "t"
+    ],
+    "SUT Upper": [],
+    "SUT stderr": ""
+  },
+  {
+    "Case": 7,
+    "Input": [
+      "a",
+      "A",
+      "b",
+      "B",
+      "c",
+      "C",
+      "d",
+      "D",
+      "e",
+      "E"
+    ],
+    "Purpose": "Alternating case; tests correct partitioning and de-dup",
+    "Expected Lower": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "Expected Upper": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "SUT RC": 0,
+    "SUT Lower": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "SUT Upper": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "SUT stderr": ""
+  }
+]
